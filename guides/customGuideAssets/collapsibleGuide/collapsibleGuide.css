@@ -27,8 +27,18 @@
   cursor: pointer;
 }
 
-/* collapse arrow in collapsed state */
-#pendo-guide-container.collapse .pendo-expand-collapse-arrow {
+/* collapse arrow in collapsed state (matches embedded guides' suffixed container IDs too) */
+[id^="pendo-guide-container"].collapse .pendo-expand-collapse-arrow {
   margin-top: 10px;
   transform: rotate(225deg);
+}
+
+/* While collapsed, let clicks pass through the empty space the guide moved out of;
+   the guide itself (including the expand button) stays clickable */
+.pendo-guide-collapsed {
+  pointer-events: none;
+}
+
+.pendo-guide-collapsed [id^="pendo-guide-container"] {
+  pointer-events: auto;
 }

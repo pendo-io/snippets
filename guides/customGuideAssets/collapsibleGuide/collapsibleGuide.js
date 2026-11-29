@@ -11,6 +11,10 @@
   var guideContainer = guideRoot && (guideRoot.matches('[id^="pendo-guide-container"]') ? guideRoot : guideRoot.querySelector('[id^="pendo-guide-container"]'));
   if (!guideContainer) return;
 
+  // The guide's outer wrapper (pendo-g-<guide id>), which can cover the page around the guide.
+  // With the ID-prefix fallback, look for it above the container; if there isn't one, skip it.
+  var guideWrapper = guideRoot !== guideContainer ? guideRoot : guideContainer.closest('[id^="pendo-g-"]');
+
   // Saved per guide, so collapsing one guide doesn't collapse others that use this snippet
   var storageKey = 'pendoCollapseStatus' + (guide && guide.id ? '_' + guide.id : '');
 
@@ -27,7 +31,7 @@
     guideContainer.style.top = collapsed ? offset : '0px';
     guideContainer.classList.toggle('collapse', collapsed);
     // While collapsed, the space the guide moved out of shouldn't block clicks on the page
-    if (guideRoot !== guideContainer) guideRoot.classList.toggle('pendo-guide-collapsed', collapsed);
+    if (guideWrapper) guideWrapper.classList.toggle('pendo-guide-collapsed', collapsed);
   }
 
   // Check sessionStorage for initial collapse state

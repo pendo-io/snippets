@@ -33,10 +33,11 @@
   // Check sessionStorage for initial collapse state
   setCollapsed(sessionStorage.getItem(storageKey) === 'collapse');
 
-  // Toggle collapse/expand state on button click
-  collapseButton.addEventListener('click', function () {
+  // Toggle collapse/expand state on button click. Assigning onclick (rather than adding a
+  // listener) keeps a single handler even if this code runs again for the same button.
+  collapseButton.onclick = function () {
     var collapse = sessionStorage.getItem(storageKey) !== 'collapse';
     sessionStorage.setItem(storageKey, collapse ? 'collapse' : 'expand');
     setCollapsed(collapse);
-  });
+  };
 })(step, guide);

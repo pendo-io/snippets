@@ -11,7 +11,7 @@
     // Where to go when no branch matches: a step name, or '' to advance to the next step.
     const fallbackStep = '';
 
-    // Step IDs by name. Fill this in if your steps don't have names in Pendo (see the README).
+    // Optional: step IDs by name, for steps without a name in Pendo (see the README).
     // A name listed here is used before any name stored on the step itself.
     const stepIdsByName = {
         // 'Billing tour': 'aBcD1234EfGh5678',

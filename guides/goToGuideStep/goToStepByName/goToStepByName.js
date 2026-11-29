@@ -24,11 +24,17 @@
         return String(name || '').trim().toLowerCase();
     }
 
-    // Returns the ID of the step with this name, or null if there isn't exactly one
+    // Returns the ID of the step with this name (the first, if several share it), or null
     function findStepId(name) {
-        if (stepIdsByName[name]) return stepIdsByName[name];
-
         const wanted = normalize(name);
+
+        // Names in stepIdsByName are matched the same way as step names, and only names
+        // actually listed there count (not built-in object properties like "constructor")
+        const listedName = Object.keys(stepIdsByName).find(function (key) {
+            return normalize(key) === wanted;
+        });
+        if (listedName && stepIdsByName[listedName]) return stepIdsByName[listedName];
+
         const matches = (guide.steps || []).filter(function (s) {
             return normalize(s.name) === wanted;
         });
@@ -42,7 +48,9 @@
         try {
             return !!branch.when();
         } catch (error) {
-            pendo.log('Go to step by name: the condition for "' + branch.step + '" failed: ' + error.message);
+            // Conditions can throw anything, including null or undefined, not just Error objects
+            const reason = error && error.message ? error.message : String(error);
+            pendo.log('Go to step by name: the condition for "' + branch.step + '" failed: ' + reason);
             return false;
         }
     }

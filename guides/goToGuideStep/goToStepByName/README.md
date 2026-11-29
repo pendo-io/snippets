@@ -28,14 +28,14 @@ Sends visitors to different steps of a guide based on conditions you choose, ref
 
 ## How step names are found
 
-Steps can be named in Pendo, and the snippet matches those names, ignoring capital letters and spaces at the start or end. Name the steps you want to branch to, and use the same names in `branches`.
+Steps can be named in Pendo, and the agent receives those names on the page (`name` on each step in `pendo.getActiveGuide().guide.steps`). The snippet matches them, ignoring capital letters and spaces at the start or end. Name the steps you want to branch to, and use the same names in `branches`.
 
 For each name, the snippet looks in two places, in this order:
 
 1. **`stepIdsByName`** (optional), a list of names and step IDs at the top of the snippet. Use it for steps without a name, or to point a name at a specific step regardless of its name in Pendo. Names listed here are only used inside the snippet.
 2. **The step's name in Pendo** (`name` on each step).
 
-To check that the names reach the page, open a page where the guide is showing, and run this in the browser console. It lists each step's position, ID, and name:
+To see the names and IDs of a guide's steps, open a page where the guide is showing, and run this in the browser console. It lists each step's position, ID, and name:
 
 ```js
 pendo.getActiveGuide().guide.steps.map(function (s, i) { return [i + 1, s.id, s.name]; })

@@ -8,7 +8,7 @@ Sends visitors to different steps of a guide based on conditions you choose, ref
 
 ## Setup
 
-1. Add a Custom Code Block to the routing step and paste the code into its JS tab. Put something in the HTML tab too (an empty `<div></div>` is enough); a code block with no HTML renders nothing, so its JS never runs.
+1. Add a Custom Code Block to the routing step and paste the code into its JS tab.
 2. Hide the routing step by adding this to the CSS tab, so visitors don't see it:
 
    ```css
